@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1440, initial-scale=1" />
+<title>Haven — Workspace Discovery</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<style>
+  :root {
+    --primary: oklch(0.42 0.055 245);
+    --primary-ink: oklch(0.28 0.05 245);
+    --primary-soft: oklch(0.94 0.015 245);
+    --ink: oklch(0.18 0.01 245);
+    --ink-2: oklch(0.38 0.008 245);
+    --ink-3: oklch(0.58 0.006 245);
+    --line: oklch(0.91 0.006 245);
+    --line-2: oklch(0.95 0.005 245);
+    --paper: oklch(0.985 0.003 85);
+    --surface: #ffffff;
+    --good: oklch(0.62 0.09 150);
+    --mid: oklch(0.72 0.11 70);
+    --bad: oklch(0.62 0.13 25);
+    --good-soft: oklch(0.95 0.03 150);
+    --mid-soft: oklch(0.96 0.04 80);
+    --bad-soft: oklch(0.95 0.035 25);
+  }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Geist', ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { min-height: 100vh; }
+  * { box-sizing: border-box; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: oklch(0.85 0.01 245); border-radius: 999px; border: 2px solid var(--paper); }
+  ::-webkit-scrollbar-thumb:hover { background: oklch(0.75 0.02 245); }
+
+  .serif { font-family: 'Instrument Serif', ui-serif, Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
+  .mono { font-family: 'Geist Mono', ui-monospace, monospace; }
+
+  /* focus */
+  button, input { font-family: inherit; }
+  button { cursor: pointer; border: 0; background: none; color: inherit; padding: 0; }
+  input:focus { outline: none; }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script>
+    const TWEAKS = /*EDITMODE-BEGIN*/{
+      "primary": "slate",
+      "theme": "light",
+      "map": "topo",
+      "density": "comfortable",
+      "view": "discover"
+    }/*EDITMODE-END*/;
+    window.__TWEAKS = TWEAKS;
+  </script>
+
+  <script type="text/babel" src="components/ios-frame.jsx"></script>
+  <script type="text/babel" src="components/icons.jsx"></script>
+  <script type="text/babel" src="components/map-placeholder.jsx"></script>
+  <script type="text/babel" src="components/venue-data.jsx"></script>
+  <script type="text/babel" src="components/discovery.jsx"></script>
+  <script type="text/babel" src="components/tweaks.jsx"></script>
+  <script type="text/babel" src="components/app.jsx"></script>
+</body>
+</html>
